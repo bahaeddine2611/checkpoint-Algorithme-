@@ -1,0 +1,49 @@
+ALGORITHME AnalysePhrase
+
+VAR
+    caractere : CARACTERE
+    longueur : ENTIER ← 0
+    nbMots : ENTIER ← 0
+    nbVoyelles : ENTIER ← 0
+    motEnCours : BOOLEEN ← FAUX
+
+DEBUT
+    // Lecture du premier caractère
+    LIRE(caractere)
+
+    TANT QUE caractere <> '.' FAIRE
+        // Incrémenter la longueur (on compte tous les caractères sauf le point)
+        longueur ← longueur + 1
+
+        // Vérifier si c'est une voyelle (minuscule ou majuscule)
+        SI caractere = 'a' OU caractere = 'A' OU
+           caractere = 'e' OU caractere = 'E' OU
+           caractere = 'i' OU caractere = 'I' OU
+           caractere = 'o' OU caractere = 'O' OU
+           caractere = 'u' OU caractere = 'U' OU
+           caractere = 'y' OU caractere = 'Y' ALORS
+            nbVoyelles ← nbVoyelles + 1
+        FINSI
+
+        // Compter les mots
+        SI caractere = ' ' ALORS
+            // Si on rencontre un espace, on vient de finir un mot
+            motEnCours ← FAUX
+        SINON
+            // Si c'est un caractère non-espace et qu'on n'était pas déjà dans un mot
+            SI motEnCours = FAUX ALORS
+                nbMots ← nbMots + 1
+                motEnCours ← VRAI
+            FINSI
+        FINSI
+
+        // Lire le caractère suivant
+        LIRE(caractere)
+    FIN TANT QUE
+
+    // Affichage des résultats
+    ECRIRE("Longueur de la phrase (hors point) : ", longueur)
+    ECRIRE("Nombre de mots : ", nbMots)
+    ECRIRE("Nombre de voyelles : ", nbVoyelles)
+
+FIN
